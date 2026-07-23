@@ -1,0 +1,10 @@
+﻿<Router AppAssembly="@typeof(Program).Assembly">
+    <Found Context="routeData">
+        @* RouteView: render component khới với @page *@
+        <RouteView RouteData="@routeData" />
+    </Found>
+    <NotFound>
+        @* Nếu không tìm được @page tương ứng sẽ hiển thị NotFound *@
+        <p>Sorry, there's nothing at this address.</p>
+    </NotFound>
+</Router>

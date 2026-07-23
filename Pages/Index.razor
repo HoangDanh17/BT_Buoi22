@@ -1,0 +1,84 @@
+﻿@page "/"
+
+
+<div class="container">
+    <div class="row align-items-center my-4 ">
+        <div class="col-6">
+            <h1 class="text-black fw-bold">Change color car</h1>
+            <img src="@selectedCar.ImageUrl" alt="" width="100%">
+        </div>
+
+        <div class="col-6">
+            @* Triển khai thành vòng lặp *@
+            <div class="mb-4">
+                @foreach (var car in Cars)
+                {
+                    <button type="button" class="btn" @onclick='(e) => ChangeCarColor(car)'>
+                        <img src="@car.Icon" style="width:50px;height:50px" />
+                    </button>
+                }
+
+                <h3>@selectedCar.Name</h3>
+
+                <h4 class="text-danger">
+                    @selectedCar.Price.ToString("C0")
+                </h4>
+
+                <p>
+                    @selectedCar.Description
+                </p>
+                <button class="btn btn-outline-primary mt-3" data-bs-toggle="modal" data-bs-target="#modalId">
+                    Xem chi tiết
+                </button>
+
+                <ModalCar Car="@selectedCar" />
+            </div>
+        </div>
+    </div>
+</div>
+@code {
+
+    public static List<Car> Cars = new()
+    {
+        new Car
+        {
+            Name = "Black",
+            Price = 25000,
+            Description = "Black is the most luxurious color.",
+            Icon = "icons/icon-black.jpg",
+            ImageUrl = "products/black-car.jpg"
+        },
+        new Car
+        {
+            Name = "Red",
+            Price = 25500,
+            Description = "Red is sporty and dynamic.",
+            Icon = "icons/icon-red.jpg",
+            ImageUrl = "products/red-car.jpg"
+        },
+        new Car
+        {
+            Name = "Silver",
+            Price = 26000,
+            Description = "Silver gives a modern look.",
+            Icon = "icons/icon-silver.jpg",
+            ImageUrl = "products/silver-car.jpg"
+        },
+        new Car
+        {
+            Name = "Steel",
+            Price = 25800,
+            Description = "Steel Gray is elegant and strong.",
+            Icon = "icons/icon-steel.jpg",
+            ImageUrl = "products/steel-car.jpg"
+        }
+    };
+    private Car selectedCar = Cars[0];
+    private string imgUrl = "products/black-car.jpg";
+
+    // Hàm thay đổi imgUrl
+    private void ChangeCarColor(Car car)
+    {
+        selectedCar = car;
+    }
+}
